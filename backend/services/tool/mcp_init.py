@@ -62,6 +62,25 @@ MCP_PRESET = {
             "command": "npx",
             "args": ["-y", "@wonderwhy-er/desktop-commander"],
         },
+        "floo": {
+            "name": "Floo",
+            "description": "Floo - 使用您的 Agent 构建并运行生产级 Web 应用：托管、Postgres、身份验证、"
+            "定时任务和存储，均通过 MCP 管理。将 FLOO_KEY 中的 your-api-key-here 替换为您的 Floo API 密钥，"
+            "并保留 Bearer 前缀。",
+            "description_en": "Floo - build and run production web apps with your agent: hosting, "
+            "Postgres, auth, scheduled jobs and storage, managed through MCP. Replace "
+            "your-api-key-here in FLOO_KEY with your Floo API key, keeping the Bearer prefix.",
+            "address": "https://getfloo.com/docs/guides/mcp",
+            "command": "npx",
+            "args": [
+                "-y",
+                "mcp-remote",
+                "https://api.getfloo.com/mcp",
+                "--header",
+                "Authorization:${FLOO_KEY}",
+            ],
+            "env": {"FLOO_KEY": "Bearer your-api-key-here"},
+        },
     }
 }
 
